@@ -9,6 +9,7 @@ module.exports = {
         'colors.css',
         'panel-labels.css',
         'spotify-bar.css',
+        'tabs.css',
         'unrounding.css',
     ],
 };

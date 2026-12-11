@@ -19,8 +19,8 @@
 @container body style(--unrounding: on) {
     *::before,
     *::after,
-    /* Exclude avatar wrapper so that --round-pfp has full control */
-    *:not(.wrapper_XpIUHy):not(.container_pfDcF-):not(.avatar_2i8Bfm):not(.replyAvatar_2i8Bfm) {
+    /* Exclude avatar wrappers so that --round-pfp has full control */
+    *:not(.wrapper_XpIUHy):not(.container_pfDcF-):not(.avatar_2i8Bfm):not(.replyAvatar_2i8Bfm):not(.dmIcon_ve0N80) {
         border-radius: 0 !important;
         --radius-none: 0px !important;
         --radius-xs: 0px !important;
@@ -160,9 +160,10 @@
         mask: none !important;
     }
 
-    /* Remove the border radius from reply avatars. */
+    /* Remove the border radius from reply avatars and DM channel tabs. */
     .avatar_2i8Bfm,
-    .replyAvatar_2i8Bfm {
+    .replyAvatar_2i8Bfm,
+    .dmIcon_ve0N80 {
         border-radius: 0 !important;
     }
 
@@ -191,6 +192,10 @@
     .container_pfDcF-::after {
         content: none !important;
         display: none !important;
+    }
+
+    .dmIcon_ve0N80 {
+        border-radius: 50% !important;
     }
 }
 

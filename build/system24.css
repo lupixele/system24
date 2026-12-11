@@ -494,6 +494,288 @@ body {
     }
 }
 
+/* tabs.css */
+/* Desktop channel tabs (2026-12-desktop-channel-tabs).
+ * Structural top-bar overrides are scoped to :has(.tabBar_lg7KTV) so non-tab
+ * clients and popouts keep the compact --top-bar-height layout untouched. */
+
+/* Restore 40px top-bar height when channel tabs are present (overriding body's 12px --custom-app-top-bar-height). */
+body:has(.tabBar_lg7KTV) {
+    --custom-app-top-bar-height: 40px;
+}
+.platform-osx body:has(.tabBar_lg7KTV) {
+    --custom-app-top-bar-height: max(calc(100 / var(--custom-zoom, 100) * 40px), 40px);
+}
+
+.platform-osx .base_pog62O:has(.tabBar_lg7KTV) .wrapper_5dqHTG {
+    margin-top: 0;
+}
+
+.base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d {
+    margin-bottom: max(0px, calc(var(--gap) - 4px));
+}
+
+@container body style(--panel-labels: on) {
+    .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d {
+        margin-bottom: max(6px, calc(var(--gap) - 4px));
+    }
+}
+
+/* Keep back/forward + quick-search buttons visible whenever tabs are active. */
+@container body style(--top-bar-button-position: titlebar) {
+    .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d .backForwardButtons_nS9Yqn {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Keep top-bar trailing controls in .bar_3zSH5d alongside tabs (vanilla behavior)
+       and cancel midnight's channel-header margin reservation. */
+    #app-mount .base_pog62O:has(.tabBar_lg7KTV) {
+        --top-bar-right-margin: 0px;
+    }
+
+    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d {
+        top: 0;
+        bottom: 0;
+        right: var(--space-12);
+        inset-block: 0;
+        inset-inline-end: var(--space-12);
+        height: auto;
+        padding-right: 0;
+        gap: var(--space-12);
+        z-index: 1;
+        transform: none;
+        opacity: 1;
+        transition: none;
+    }
+
+    :is(.platform-win, .platform-linux) #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d {
+        right: 0;
+        inset-inline-end: 0;
+    }
+
+    #app-mount:has(> .appAsidePanelWrapper_YRXZu0 > div > .app_YRXZu0 .base_pog62O > .content_pog62O > .page_pog62O > div > :is(.guildSidebar_z_gUBg, .sidebarContainer_MLLsfk)) .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d {
+        right: var(--space-12);
+        inset-inline-end: var(--space-12);
+    }
+
+    :is(.platform-win, .platform-linux) #app-mount:has(> .appAsidePanelWrapper_YRXZu0 > div > .app_YRXZu0 .base_pog62O > .content_pog62O > .page_pog62O > div > :is(.guildSidebar_z_gUBg, .sidebarContainer_MLLsfk)) .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d {
+        right: 0;
+        inset-inline-end: 0;
+    }
+
+    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d > a[href='https://support.discord.com'] {
+        display: flex;
+        align-items: center;
+    }
+
+    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):not(.chip_Og6w3q) {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d > .chip_Og6w3q {
+        width: auto !important;
+        height: var(--size-24) !important;
+    }
+
+    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d div.clickable_fErCLM {
+        width: var(--space-24) !important;
+        height: var(--space-24) !important;
+
+        svg {
+            width: var(--icon-size-sm);
+            height: var(--icon-size-sm);
+        }
+    }
+
+    .base_pog62O:has(.tabBar_lg7KTV) .winButtonsWithDivider_3zSH5d::before {
+        height: calc(var(--custom-app-top-bar-height) - var(--space-12));
+        width: auto;
+        margin-inline: var(--space-4);
+    }
+}
+
+@container body style(--top-bar-button-position: titlebar) and style(--custom-window-controls: off) {
+    .base_pog62O:has(.tabBar_lg7KTV) .winButton_3zSH5d {
+        width: var(--custom-app-top-bar-height);
+        height: var(--custom-app-top-bar-height);
+    }
+}
+
+@container body style(--top-bar-button-position: hide) {
+    .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d .backForwardButtons_nS9Yqn {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .base_pog62O:has(.tabBar_lg7KTV) .tabBar_lg7KTV {
+        padding-inline-end: var(--gap);
+    }
+}
+
+@container body style(--top-bar-title-position: left) {
+    .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d .backForwardButtons_nS9Yqn {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* Align back/forward buttons over the server list on Windows/Linux (macOS clears traffic lights natively). */
+:is(.platform-win, .platform-linux) .base_pog62O:has(.tabBar_lg7KTV) .backForwardButtons_nS9Yqn {
+    margin-inline-start: var(--gap);
+}
+
+.platform-web .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d:not(:has(.backForwardButtons_nS9Yqn)) .tabBar_lg7KTV {
+    margin-inline-start: calc(var(--custom-guild-list-width) + var(--gap) * 2);
+}
+
+/* Transparent strip so background images and --remove-bg-layer show through. */
+.tabBar_lg7KTV {
+    --custom-channel-tab-background: transparent;
+    background: transparent;
+    gap: var(--space-8);
+    padding-inline-end: calc(var(--custom-title-bar-trailing-width, 0px) + var(--gap));
+}
+
+/* Top-bar nav and icon buttons matching System24 palette. */
+.base_pog62O:has(.tabBar_lg7KTV) .button_nS9Yqn,
+.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM {
+    color: var(--text-4);
+    transition:
+        border-color var(--border-hover-transition),
+        background-color var(--border-hover-transition),
+        color var(--border-hover-transition);
+}
+
+.base_pog62O:has(.tabBar_lg7KTV) .button_nS9Yqn:not(.disabled_nS9Yqn):hover,
+.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM:hover:not(.disabled_fErCLM) {
+    background-color: var(--hover);
+    color: var(--text-2);
+}
+
+.base_pog62O:has(.tabBar_lg7KTV) .button_nS9Yqn:not(.disabled_nS9Yqn):active,
+.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM:active:not(.disabled_fErCLM),
+.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM.selected_fErCLM:not(.disabled_fErCLM),
+.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM[aria-expanded='true']:not(.disabled_fErCLM) {
+    background-color: var(--active);
+    color: var(--text-1);
+}
+
+/* Individual TUI-bordered tab tiles (no external margin on tabs so Discord drag math holds). */
+.tab_ve0N80 {
+    background-color: transparent;
+    border: var(--border-thickness) solid var(--border-light);
+    color: var(--text-4);
+    transition:
+        border-color var(--border-hover-transition),
+        background-color var(--border-hover-transition),
+        color var(--border-hover-transition);
+}
+
+.tab_ve0N80 + .tab_ve0N80::before {
+    display: none;
+}
+
+.tab_ve0N80:hover {
+    background-color: var(--hover);
+    border-color: var(--border);
+    color: var(--text-2);
+}
+
+.tabActive_ve0N80,
+.tabActive_ve0N80:hover {
+    background-color: var(--background-base-lower);
+    backdrop-filter: var(--panel-backdrop-filter);
+    border-color: var(--border-hover);
+    box-shadow: none;
+    color: var(--text-1);
+}
+
+.tabUnread_ve0N80:not(.tabActive_ve0N80) {
+    border-color: var(--border);
+
+    .channelName_ve0N80 {
+        color: var(--text-1);
+        font-weight: 500;
+    }
+}
+
+.tab_ve0N80 .channelTypeIcon_ve0N80 {
+    color: var(--text-4);
+}
+
+.tabActive_ve0N80 .channelTypeIcon_ve0N80 {
+    color: var(--text-2);
+}
+
+.tab_ve0N80 .channelTypeIconConnected_ve0N80 {
+    color: var(--online);
+}
+
+.tabActive_ve0N80 .pinIcon_ve0N80 {
+    color: var(--accent-2);
+}
+
+.tabActive_ve0N80 .guildAcronym_ve0N80 {
+    background-color: var(--accent-2);
+    color: var(--text-0);
+}
+
+.unreadIndicator_ve0N80 {
+    color: var(--accent-2);
+}
+
+.trailButton_ve0N80 {
+    color: var(--text-4);
+
+    &:hover {
+        background-color: var(--active);
+        color: var(--text-1);
+    }
+}
+
+.newTabButton_lg7KTV .clickable_fErCLM {
+    width: var(--size-32);
+    height: var(--size-32);
+    box-sizing: border-box;
+    border: var(--border-thickness) solid transparent;
+
+    &:hover:not(.disabled_fErCLM) {
+        border-color: var(--border);
+    }
+
+    &[aria-expanded='true']:not(.disabled_fErCLM) {
+        background-color: var(--background-base-lower);
+        border-color: var(--border-hover);
+    }
+}
+
+/* New Tab picker popout & upsell popover */
+.popout_XEgn-F {
+    background: var(--background-base-lower);
+    border: var(--border-thickness) solid var(--border);
+    box-shadow: none;
+}
+
+.clickable_ZWUM0d {
+    border: var(--border-thickness) solid var(--border);
+}
+
+@container body style(--panel-blur: on) {
+    .popout_XEgn-F {
+        background: var(--bg-floating);
+        backdrop-filter: var(--panel-backdrop-filter);
+    }
+}
+
+@container body style(--animations: off) {
+    .tab_ve0N80 {
+        --custom-channel-tab-animation-duration: 0ms;
+        transition: none;
+    }
+}
+
 /* unrounding.css */
 @property --unrounding {
     syntax: 'off | on';
@@ -516,8 +798,8 @@ body {
 @container body style(--unrounding: on) {
     *::before,
     *::after,
-    /* Exclude avatar wrapper so that --round-pfp has full control */
-    *:not(.wrapper_XpIUHy):not(.container_pfDcF-):not(.avatar_2i8Bfm):not(.replyAvatar_2i8Bfm) {
+    /* Exclude avatar wrappers so that --round-pfp has full control */
+    *:not(.wrapper_XpIUHy):not(.container_pfDcF-):not(.avatar_2i8Bfm):not(.replyAvatar_2i8Bfm):not(.dmIcon_ve0N80) {
         border-radius: 0 !important;
         --radius-none: 0px !important;
         --radius-xs: 0px !important;
@@ -657,9 +939,10 @@ body {
         mask: none !important;
     }
 
-    /* Remove the border radius from reply avatars. */
+    /* Remove the border radius from reply avatars and DM channel tabs. */
     .avatar_2i8Bfm,
-    .replyAvatar_2i8Bfm {
+    .replyAvatar_2i8Bfm,
+    .dmIcon_ve0N80 {
         border-radius: 0 !important;
     }
 
@@ -688,6 +971,10 @@ body {
     .container_pfDcF-::after {
         content: none !important;
         display: none !important;
+    }
+
+    .dmIcon_ve0N80 {
+        border-radius: 50% !important;
     }
 }
 
