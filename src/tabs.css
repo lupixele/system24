@@ -1,43 +1,51 @@
 /* Desktop channel tabs (2026-12-desktop-channel-tabs).
- * Structural top-bar overrides are scoped to :has(.tabBar_lg7KTV) so non-tab
- * clients and popouts keep the compact --top-bar-height layout untouched. */
+ * Scope structural overrides directly to html.refresh-title-bar-large (set by
+ * Discord only when channel tabs are active in the main window) and sibling/direct-child
+ * .leading_3zSH5d:has(> .tabBar_lg7KTV) selectors so DOM mutations in chat never
+ * invalidate ancestor :has() chains on body, #app-mount, or .base_pog62O. */
 
 /* Restore 40px top-bar height when channel tabs are present (overriding body's 12px --custom-app-top-bar-height). */
-body:has(.tabBar_lg7KTV) {
+html.refresh-title-bar-large body {
     --custom-app-top-bar-height: 40px;
 }
-.platform-osx body:has(.tabBar_lg7KTV) {
+html.refresh-title-bar-large.platform-osx body {
     --custom-app-top-bar-height: max(calc(100 / var(--custom-zoom, 100) * 40px), 40px);
 }
 
-.platform-osx .base_pog62O:has(.tabBar_lg7KTV) .wrapper_5dqHTG {
+html.refresh-title-bar-large.platform-osx .wrapper_5dqHTG {
     margin-top: 0;
 }
 
-.base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d {
+.bar_3zSH5d:has(> .leading_3zSH5d > .tabBar_lg7KTV) {
+    --custom-app-top-bar-height: 40px;
     margin-bottom: max(0px, calc(var(--gap) - 4px));
 }
 
+.platform-osx .bar_3zSH5d:has(> .leading_3zSH5d > .tabBar_lg7KTV) {
+    --custom-app-top-bar-height: max(calc(100 / var(--custom-zoom, 100) * 40px), 40px);
+}
+
 @container body style(--panel-labels: on) {
-    .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d {
+    .bar_3zSH5d:has(> .leading_3zSH5d > .tabBar_lg7KTV) {
         margin-bottom: max(6px, calc(var(--gap) - 4px));
     }
 }
 
 /* Keep back/forward + quick-search buttons visible whenever tabs are active. */
 @container body style(--top-bar-button-position: titlebar) {
-    .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d .backForwardButtons_nS9Yqn {
+    .leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn {
         opacity: 1;
         pointer-events: auto;
     }
 
     /* Keep top-bar trailing controls in .bar_3zSH5d alongside tabs (vanilla behavior)
        and cancel midnight's channel-header margin reservation. */
-    #app-mount .base_pog62O:has(.tabBar_lg7KTV) {
+    html.refresh-title-bar-large #app-mount .base_pog62O {
         --top-bar-right-margin: 0px;
     }
 
-    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d {
+    /* Double #app-mount beats midnight's mod-view #app-mount:has(...) .trailing_3zSH5d rule without adding an ancestor :has(). */
+    #app-mount#app-mount .leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d {
         top: 0;
         bottom: 0;
         right: var(--space-12);
@@ -52,37 +60,27 @@ body:has(.tabBar_lg7KTV) {
         transition: none;
     }
 
-    :is(.platform-win, .platform-linux) #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d {
+    :is(.platform-win, .platform-linux) #app-mount#app-mount .leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d {
         right: 0;
         inset-inline-end: 0;
     }
 
-    #app-mount:has(> .appAsidePanelWrapper_YRXZu0 > div > .app_YRXZu0 .base_pog62O > .content_pog62O > .page_pog62O > div > :is(.guildSidebar_z_gUBg, .sidebarContainer_MLLsfk)) .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d {
-        right: var(--space-12);
-        inset-inline-end: var(--space-12);
-    }
-
-    :is(.platform-win, .platform-linux) #app-mount:has(> .appAsidePanelWrapper_YRXZu0 > div > .app_YRXZu0 .base_pog62O > .content_pog62O > .page_pog62O > div > :is(.guildSidebar_z_gUBg, .sidebarContainer_MLLsfk)) .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d {
-        right: 0;
-        inset-inline-end: 0;
-    }
-
-    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d > a[href='https://support.discord.com'] {
+    #app-mount .leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d > a[href='https://support.discord.com'] {
         display: flex;
         align-items: center;
     }
 
-    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):not(.chip_Og6w3q) {
+    #app-mount .leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d > div:not(.winButtons_3zSH5d):not(.chip_Og6w3q) {
         width: auto !important;
         height: auto !important;
     }
 
-    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d > .chip_Og6w3q {
+    #app-mount .leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d > .chip_Og6w3q {
         width: auto !important;
         height: var(--size-24) !important;
     }
 
-    #app-mount .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d > .trailing_3zSH5d div.clickable_fErCLM {
+    #app-mount .leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d div.clickable_fErCLM {
         width: var(--space-24) !important;
         height: var(--space-24) !important;
 
@@ -92,7 +90,7 @@ body:has(.tabBar_lg7KTV) {
         }
     }
 
-    .base_pog62O:has(.tabBar_lg7KTV) .winButtonsWithDivider_3zSH5d::before {
+    .leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d .winButtonsWithDivider_3zSH5d::before {
         height: calc(var(--custom-app-top-bar-height) - var(--space-12));
         width: auto;
         margin-inline: var(--space-4);
@@ -100,36 +98,36 @@ body:has(.tabBar_lg7KTV) {
 }
 
 @container body style(--top-bar-button-position: titlebar) and style(--custom-window-controls: off) {
-    .base_pog62O:has(.tabBar_lg7KTV) .winButton_3zSH5d {
+    .leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d .winButton_3zSH5d {
         width: var(--custom-app-top-bar-height);
         height: var(--custom-app-top-bar-height);
     }
 }
 
 @container body style(--top-bar-button-position: hide) {
-    .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d .backForwardButtons_nS9Yqn {
+    .leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn {
         opacity: 1;
         pointer-events: auto;
     }
 
-    .base_pog62O:has(.tabBar_lg7KTV) .tabBar_lg7KTV {
+    .leading_3zSH5d > .tabBar_lg7KTV {
         padding-inline-end: var(--gap);
     }
 }
 
 @container body style(--top-bar-title-position: left) {
-    .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d .backForwardButtons_nS9Yqn {
+    .leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn {
         opacity: 1;
         pointer-events: auto;
     }
 }
 
 /* Align back/forward buttons over the server list on Windows/Linux (macOS clears traffic lights natively). */
-:is(.platform-win, .platform-linux) .base_pog62O:has(.tabBar_lg7KTV) .backForwardButtons_nS9Yqn {
+:is(.platform-win, .platform-linux) .leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn {
     margin-inline-start: var(--gap);
 }
 
-.platform-web .base_pog62O:has(.tabBar_lg7KTV) > .bar_3zSH5d:not(:has(.backForwardButtons_nS9Yqn)) .tabBar_lg7KTV {
+.platform-web .leading_3zSH5d:not(:has(> .backForwardButtons_nS9Yqn)) > .tabBar_lg7KTV {
     margin-inline-start: calc(var(--custom-guild-list-width) + var(--gap) * 2);
 }
 
@@ -142,8 +140,10 @@ body:has(.tabBar_lg7KTV) {
 }
 
 /* Top-bar nav and icon buttons matching System24 palette. */
-.base_pog62O:has(.tabBar_lg7KTV) .button_nS9Yqn,
-.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM {
+.leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn .button_nS9Yqn,
+.leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn .clickable_fErCLM,
+.leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d .clickable_fErCLM,
+.tabBar_lg7KTV .clickable_fErCLM {
     color: var(--text-4);
     transition:
         border-color var(--border-hover-transition),
@@ -151,16 +151,24 @@ body:has(.tabBar_lg7KTV) {
         color var(--border-hover-transition);
 }
 
-.base_pog62O:has(.tabBar_lg7KTV) .button_nS9Yqn:not(.disabled_nS9Yqn):hover,
-.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM:hover:not(.disabled_fErCLM) {
+.leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn .button_nS9Yqn:not(.disabled_nS9Yqn):hover,
+.leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn .clickable_fErCLM:hover:not(.disabled_fErCLM),
+.leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d .clickable_fErCLM:hover:not(.disabled_fErCLM),
+.tabBar_lg7KTV .clickable_fErCLM:hover:not(.disabled_fErCLM) {
     background-color: var(--hover);
     color: var(--text-2);
 }
 
-.base_pog62O:has(.tabBar_lg7KTV) .button_nS9Yqn:not(.disabled_nS9Yqn):active,
-.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM:active:not(.disabled_fErCLM),
-.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM.selected_fErCLM:not(.disabled_fErCLM),
-.base_pog62O:has(.tabBar_lg7KTV) .bar_3zSH5d .clickable_fErCLM[aria-expanded='true']:not(.disabled_fErCLM) {
+.leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn .button_nS9Yqn:not(.disabled_nS9Yqn):active,
+.leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn .clickable_fErCLM:active:not(.disabled_fErCLM),
+.leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn .clickable_fErCLM.selected_fErCLM:not(.disabled_fErCLM),
+.leading_3zSH5d:has(> .tabBar_lg7KTV) > .backForwardButtons_nS9Yqn .clickable_fErCLM[aria-expanded='true']:not(.disabled_fErCLM),
+.leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d .clickable_fErCLM:active:not(.disabled_fErCLM),
+.leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d .clickable_fErCLM.selected_fErCLM:not(.disabled_fErCLM),
+.leading_3zSH5d:has(> .tabBar_lg7KTV) ~ .trailing_3zSH5d .clickable_fErCLM[aria-expanded='true']:not(.disabled_fErCLM),
+.tabBar_lg7KTV .clickable_fErCLM:active:not(.disabled_fErCLM),
+.tabBar_lg7KTV .clickable_fErCLM.selected_fErCLM:not(.disabled_fErCLM),
+.tabBar_lg7KTV .clickable_fErCLM[aria-expanded='true']:not(.disabled_fErCLM) {
     background-color: var(--active);
     color: var(--text-1);
 }
